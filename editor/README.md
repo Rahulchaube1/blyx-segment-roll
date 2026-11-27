@@ -1,10 +1,12 @@
 # Segment Roll
 
-![Package logo](https://github.com/Rahulchaube1/blyx-segment-roll/raw/v0.1.1/editor/icon.png)
+![Bearded reedling male](https://github.com/Rahulchaube1/blyx-segment-roll/raw/v0.1.2/editor/icon.png)
 
 Roll bounded log segments without losing the append that triggered rotation.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Bearded reedling male.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo segment_roll@0.1.1
+nest demo segment_roll@0.1.2
 blyxc native-run segment_roll-demo/main.blyx
 ```
 
-Install with `nest add segment_roll@0.1.1` and import `vendor::segment_roll::segment_roll`.
+Install with `nest add segment_roll@0.1.2` and import `vendor::segment_roll::segment_roll`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

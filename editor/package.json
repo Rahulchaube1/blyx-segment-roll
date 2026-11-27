@@ -2,7 +2,7 @@
   "name": "blyx-segment-roll",
   "displayName": "Segment Roll for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Roll bounded log segments without losing the append that triggered rotation.",
   "license": "MIT",
   "engines": {

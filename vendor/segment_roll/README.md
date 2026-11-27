@@ -2,7 +2,9 @@
 
 Roll bounded log segments without losing the append that triggered rotation.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Bearded reedling male.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- open 10 append 6 append 7 capacity 10 close 0
 ## Try the published project
 
 ```sh
-nest demo segment_roll@0.1.1
+nest demo segment_roll@0.1.2
 blyxc native-run segment_roll-demo/main.blyx
 ```
 
-Install with `nest add segment_roll@0.1.1` and import `vendor::segment_roll::segment_roll`.
+Install with `nest add segment_roll@0.1.2` and import `vendor::segment_roll::segment_roll`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
