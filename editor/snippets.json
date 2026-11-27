@@ -1,0 +1,27 @@
+{
+  "segment_roll_start": {
+    "prefix": "segment_roll_start",
+    "body": "segment_roll_start()",
+    "description": "Segment Roll \u00b7 Roll bounded log segments without losing the append that triggered rotation."
+  },
+  "segment_roll_step": {
+    "prefix": "segment_roll_step",
+    "body": "segment_roll_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Segment Roll \u00b7 Roll bounded log segments without losing the append that triggered rotation."
+  },
+  "segment_roll_command": {
+    "prefix": "segment_roll_command",
+    "body": "segment_roll_command(${1:snapshot})",
+    "description": "Segment Roll \u00b7 Roll bounded log segments without losing the append that triggered rotation."
+  },
+  "segment_roll_replay": {
+    "prefix": "segment_roll_replay",
+    "body": "segment_roll_replay(${1:events}, ${2:values})",
+    "description": "Segment Roll \u00b7 Roll bounded log segments without losing the append that triggered rotation."
+  },
+  "Import segment_roll": {
+    "prefix": "use_segment_roll",
+    "body": "use vendor::segment_roll::segment_roll;",
+    "description": "Import the installed Segment Roll module"
+  }
+}

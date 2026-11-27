@@ -1,0 +1,6 @@
+reserve_bytes
+persist_record
+roll_for_record
+reject
+persist_pending
+sync_and_close
