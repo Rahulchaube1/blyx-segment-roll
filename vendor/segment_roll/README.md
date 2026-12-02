@@ -2,7 +2,7 @@
 
 Roll bounded log segments without losing the append that triggered rotation.
 
-Data systems and queues · framework · 0.1.2
+Data systems and queues · framework · 0.1.3
 
 Framework bird: Bearded reedling male.
 
@@ -40,3 +40,20 @@ blyxc native-run segment_roll-demo/main.blyx
 Install with `nest add segment_roll@0.1.2` and import `vendor::segment_roll::segment_roll`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/segment_roll/verify_install.blyx
+```
+
+On success it prints `segment_roll: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 15 checks from your own Blyx test program, import `vendor::segment_roll::verification` and call `segment_roll_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `segment_roll_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

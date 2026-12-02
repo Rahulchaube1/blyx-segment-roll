@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use segment_roll;
+
+pub fn segment_roll_verify_install() -> i64 {
+    let mut state = segment_roll_start();
+    state = segment_roll_step(state, "open", 10.0);
+    if (segment_roll_command(state)) != "reserve_bytes" { return 1; }
+    state = segment_roll_step(state, "append", 6.0);
+    if (segment_roll_command(state)) != "persist_record" { return 2; }
+    state = segment_roll_step(state, "append", 7.0);
+    if (segment_roll_command(state)) != "roll_for_record" { return 3; }
+    state = segment_roll_step(state, "capacity", 6.0);
+    if (segment_roll_command(state)) != "reject" { return 4; }
+    state = segment_roll_step(state, "capacity", 10.0);
+    if (segment_roll_command(state)) != "persist_pending" { return 5; }
+    state = segment_roll_step(state, "close", 0.0);
+    if (segment_roll_command(state)) != "sync_and_close" { return 6; }
+    if (len(segment_roll_step([], "bad", 0.0))) != 0 { return 7; }
+    if (segment_roll_command(segment_roll_step(segment_roll_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(segment_roll_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "open");
+    events = args_push(events, "append");
+    events = args_push(events, "append");
+    events = args_push(events, "capacity");
+    events = args_push(events, "close");
+    if (segment_roll_command(segment_roll_replay(events, [10, 6, 7, 10, 0]))) != "sync_and_close" { return 10; }
+    let branch_0 = segment_roll_step([0, 0, 0], "open", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && segment_roll_command(branch_0) == "reserve_bytes") != true { return 11; }
+    let branch_1 = segment_roll_step([1, 1, 0], "append", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && segment_roll_command(branch_1) == "persist_record") != true { return 12; }
+    let branch_2 = segment_roll_step([1, 0, 0], "append", 1.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && segment_roll_command(branch_2) == "roll_for_record") != true { return 13; }
+    let branch_3 = segment_roll_step([2, 0, 0], "capacity", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && segment_roll_command(branch_3) == "persist_pending") != true { return 14; }
+    let branch_4 = segment_roll_step([1, 0, 0], "close", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && segment_roll_command(branch_4) == "sync_and_close") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn segment_roll_check_name(code: i64) -> str {
+    if code == 1 { return "open 10.0: reserve_bytes"; }
+    if code == 2 { return "append 6.0: persist_record"; }
+    if code == 3 { return "append 7.0: roll_for_record"; }
+    if code == 4 { return "capacity 6.0: reject"; }
+    if code == 5 { return "capacity 10.0: persist_pending"; }
+    if code == 6 { return "close 0.0: sync_and_close"; }
+    if code == 7 { return "len(segment_roll_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "segment_roll_command(segment_roll_step(segment_roll_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(segment_roll_replay(args_new(), [1]))"; }
+    if code == 10 { return "segment_roll_command(segment_roll_replay(events, [10, 6, 7, 10, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && segment_roll_command(branch_0) == \"reserve_bytes\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && segment_roll_command(branch_1) == \"persist_record\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 1.0 && segment_roll_command(branch_2) == \"roll_for_record\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && segment_roll_command(branch_3) == \"persist_pending\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && segment_roll_command(branch_4) == \"sync_and_close\""; }
+    ""
+}
