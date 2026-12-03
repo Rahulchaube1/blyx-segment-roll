@@ -1,0 +1,23 @@
+use std::cli;
+use segment_roll;
+use batch;
+
+fn main() {
+    let first = segment_roll_replay_chunk(segment_roll_start(), args_push(args_push(args_new(), "open"), "unrecognized"), [10.0, 0]);
+    let checkpoint = segment_roll_resume(first);
+    let tail = segment_roll_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "append"), "append"), "capacity"), "close"), [6.0, 7.0, 10.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || segment_roll_command(checkpoint) != "reserve_bytes" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = segment_roll_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "open"), "append"), "append"), "capacity"), "close"), [10.0, 6.0, 7.0, 10.0, 0.0]);
+    let recovered = segment_roll_resume(tail);
+    if len(recovered) != 3 || segment_roll_command(recovered) != "sync_and_close" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = segment_roll_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || segment_roll_command(segment_roll_resume(empty)) != "reserve_bytes" { process_exit(5); }
+    if at(segment_roll_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(segment_roll_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(segment_roll_resume([0, 0, -1, 0, 0])) != 0 || len(segment_roll_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = segment_roll_replay_chunk(segment_roll_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
